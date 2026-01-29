@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const SpellCheckerScreen = () => {
   const [inputText, setInputText] = useState('');
@@ -28,11 +29,8 @@ const SpellCheckerScreen = () => {
           temperature: 0.5,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`,
-            'Content-Type': 'application/json',
-          },
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const translation = response.data.choices[0].message.content;

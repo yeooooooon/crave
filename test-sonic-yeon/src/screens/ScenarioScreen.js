@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const ScenarioScreen = () => {
   const [situation, setSituation] = useState('');
@@ -27,11 +28,8 @@ const ScenarioScreen = () => {
           max_tokens: 500,
         },
         {
-          headers: {
-            Authorization: 'Bearer REMOVED',
-            'Content-Type': 'application/json',
-          },
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const generatedScript = response.data.choices[0].message.content;

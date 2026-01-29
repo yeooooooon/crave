@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView, Alert, Keyboard } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const TravelPlan = () => {
     const [destination, setDestination] = useState('');
@@ -54,11 +55,8 @@ const TravelPlan = () => {
                     temperature: 0.7,
                 },
                 {
-                    headers: {
-                        Authorization: `Bearer REMOVED`,
-                        'Content-Type': 'application/json',
-                    },
-                }
+                                   headers: openaiHeaders(),
+                                                }
             );
 
             let result = response.data.choices[0].message.content;

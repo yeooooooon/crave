@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Story = () => {
   const [topic, setTopic] = useState('');
@@ -25,11 +26,8 @@ const Story = () => {
           temperature: 0.7,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`,
-            'Content-Type': 'application/json',
-          }
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const newText = response.data.choices[0].message.content;

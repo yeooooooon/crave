@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, Button, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Food = () => {
     const [cuisine, setCuisine] = useState('한식');
@@ -39,11 +40,8 @@ const Food = () => {
                         temperature: 0.7,
                     },
                     {
-                        headers: {
-                            Authorization: `Bearer REMOVED`,
-                            'Content-Type': 'application/json',
-                        },
-                    }
+                               headers: openaiHeaders(),
+                                            }
                 );
 
                 const result = response.data.choices[0].message.content;

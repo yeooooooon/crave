@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ImageBackground } from 'react-native';
 import { Ionicons } from '@expo/vector-icons'; // 화살표 아이콘 추가
 
+
 const StartScreen = ({ navigation }) => {
   return (
     <ImageBackground 

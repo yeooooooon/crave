@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, TouchableOpacity, ScrollView, Alert, Keyboard } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Favorite = () => {
   const [interest, setInterest] = useState('');
@@ -25,11 +26,8 @@ const Favorite = () => {
           }
         ],
       }, {
-        headers: {
-          'Authorization': `Bearer REMOVED`,
-          'Content-Type': 'application/json'
-        }
-      });
+                 headers: openaiHeaders(),
+                              });
 
       setRecommendation(response.data.choices[0].message.content);
     } catch (error) {

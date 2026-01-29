@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 // 재미있는 심리 테스트 질문을 정의
 const questions = [
@@ -36,11 +37,8 @@ const Simtest = () => {
           { role: 'user', content: `이 질문에 대한 사용자의 답변은 "${userInput}"입니다. 이 정보를 바탕으로 심리 해석을 해주세요.` }
         ]
       }, {
-        headers: {
-          'Authorization': `Bearer REMOVED`, // 여기에 본인의 API 키 입력
-          'Content-Type': 'application/json',
-        },
-      });
+                         headers: openaiHeaders(),
+                                      });
       setResult(response.data.choices[0].message.content); // 결과 설정
       setIsResultVisible(true); // 결과 페이지 표시
     } catch (error) {

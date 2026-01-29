@@ -10,6 +10,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import React, { useState } from "react";
 import { auth, db } from "../../firebase";
 import { doc, setDoc } from "firebase/firestore";
+import { openaiHeaders } from '../config/api';
 
 const Signupscreen = ({ navigation }) => {
   // Signup State

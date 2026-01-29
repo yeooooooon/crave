@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const BookRecommendation = () => {
   const [bookTitle, setBookTitle] = useState('');
@@ -29,12 +30,9 @@ const BookRecommendation = () => {
             },
           ],
         },
-        {
-          headers: {
-            Authorization: `Bearer REMOVED`,
-            'Content-Type': 'application/json',
-          },
-        }
+       {
+                       headers: openaiHeaders(),
+                       }
       );
 
       // 추천된 책 정보를 "책제목 - 지은이" 형식으로 변환

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, StyleSheet, TouchableOpacity, ScrollView, Keyboard } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const CorrectedSentenceScreen = () => {
   const [input, setInput] = useState('');
@@ -17,11 +18,8 @@ const CorrectedSentenceScreen = () => {
         model: 'gpt-3.5-turbo',
         messages: [{ role: 'user', content: `이 문장을 맞춤법에 맞게 고쳐주세요: "${input}"` }],
       }, {
-        headers: {
-          'Authorization': 'Bearer REMOVED', // 본인의 OpenAI API 키로 변경하세요
-          'Content-Type': 'application/json',
-        },
-      });
+                         headers: openaiHeaders(),
+                                      });
 
       const correctedText = response.data.choices[0].message.content;
       setCorrected(correctedText);

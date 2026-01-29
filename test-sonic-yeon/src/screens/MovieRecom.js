@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 // 영화 추천 화면 컴포넌트 정의
 const MovieRecom = () => {
@@ -17,11 +18,8 @@ const MovieRecom = () => {
         model: 'gpt-3.5-turbo',
         messages: [{ role: 'user', content: `추천할 영화 장르: ${genre}. 영화 제목 5개를 알려주세요.` }], // 요청 내용 수정
       }, {
-        headers: {
-          'Authorization': 'Bearer REMOVED',
-          'Content-Type': 'application/json',
-        },
-      });
+                 headers: openaiHeaders(),
+                              });
 
       // API 응답에서 추천 영화 리스트 추출
       const movieList = response.data.choices[0].message.content.split('\n').filter(title => title.trim() !== ''); // 추천 결과를 줄바꿈으로 분리 및 빈 제목 제거

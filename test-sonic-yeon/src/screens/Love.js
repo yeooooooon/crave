@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Love = () => {
   const [mbti, setMbti] = useState('');
   const [recommendation, setRecommendation] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const apiKey = 'REMOVED'; // ChatGPT API 키 입력
   const prompt = (mbti) => `MBTI 유형이 ${mbti}인 사람에게 어울리는 한국 도서를 5권 추천해줘. 목록 형식으로 책 제목과 간단한 설명을 포함해줘.`;
 
   const getBookRecommendation = async () => {
@@ -22,11 +22,8 @@ const Love = () => {
           messages: [{ role: 'user', content: prompt(mbti) }],
         },
         {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${apiKey}`,
-          },
-        }
+                   headers: openaiHeaders(),
+                                }
       );
       setRecommendation(response.data.choices[0].message.content.trim());
     } catch (error) {

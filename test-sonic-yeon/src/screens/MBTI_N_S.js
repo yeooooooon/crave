@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 
+
 const questions = [
   {
     question: '1. 당신은 세부적인 사실보다 전체적인 그림을 더 중시하나요?',

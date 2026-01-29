@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const Piano = () => {
   const [melodyFeeling, setMelodyFeeling] = useState('');
@@ -12,10 +13,7 @@ const Piano = () => {
     try {
       const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer REMOVED',
-        },
+        headers: openaiHeaders(),
         body: JSON.stringify({
           model: 'gpt-3.5-turbo',
           messages: [

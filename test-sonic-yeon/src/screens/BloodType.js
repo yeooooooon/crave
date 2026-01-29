@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, Button, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
+
 
 const BloodType = () => {
     const [bloodType1, setBloodType1] = useState('');
@@ -31,11 +33,9 @@ const BloodType = () => {
                     temperature: 0.7,
                 },
                 {
-                    headers: {
-                        Authorization: `Bearer REMOVED`,
-                        'Content-Type': 'application/json',
-                    },
+                headers: openaiHeaders(),
                 }
+
             );
 
             const result = response.data.choices[0].message.content;

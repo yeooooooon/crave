@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, View, Text, TextInput, Button, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Poem = () => {
   const [keyword, setKeyword] = useState(''); // 키워드 입력
@@ -19,11 +20,8 @@ const Poem = () => {
           { role: 'user', content: `다음 키워드 "${keyword}"와 종류 "${poemType}"에 맞는 시를 작성해 주세요.` }
         ]
       }, {
-        headers: {
-          'Authorization': `Bearer REMOVED`, // 여기에 본인의 API 키 입력
-          'Content-Type': 'application/json',
-        },
-      });
+                                     headers: openaiHeaders(),
+                                                  });
       setPoem(response.data.choices[0].message.content); // 생성된 시 설정
     } catch (error) {
       console.error(error);

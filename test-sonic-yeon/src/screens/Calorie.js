@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const Calorie = () => {
   const [foodItems, setFoodItems] = useState(''); // 먹은 음식 입력
@@ -26,11 +27,8 @@ const Calorie = () => {
           temperature: 0.5,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`, // 실제 API 키로 교체
-            'Content-Type': 'application/json',
-          },
-        }
+           headers: openaiHeaders(),
+                        }
       );
 
       const result = response.data.choices[0].message.content

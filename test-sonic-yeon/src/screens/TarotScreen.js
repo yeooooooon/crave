@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const TarotScreen = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -38,11 +39,8 @@ const TarotScreen = () => {
           max_tokens: 300,
         },
         {
-          headers: {
-            Authorization: 'Bearer REMOVED',
-            'Content-Type': 'application/json',
-          },
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const gameRecommendation = response.data.choices[0].message.content.trim();

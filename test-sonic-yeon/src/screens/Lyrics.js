@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Lyrics = () => {
   const [genre, setGenre] = useState(''); // 선택된 장르
@@ -35,11 +36,8 @@ const Lyrics = () => {
             temperature: 0.7,
           },
           {
-            headers: {
-              Authorization: `Bearer REMOVED`, // 여기에 실제 API 키를 입력하세요
-              'Content-Type': 'application/json',
-            },
-          }
+                     headers: openaiHeaders(),
+                                  }
         );
   
         const generatedLyrics = response.data.choices[0].message.content; // 생성된 가사

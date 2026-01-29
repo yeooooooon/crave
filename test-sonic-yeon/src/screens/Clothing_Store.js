@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { SafeAreaView, View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const ClothingStoreScreen = () => {
   const [category, setCategory] = useState('');
@@ -26,11 +27,8 @@ const ClothingStoreScreen = () => {
           temperature: 0.5,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`, // API 키를 자신의 것으로 변경하세요
-            'Content-Type': 'application/json',
-          },
-        }
+                   headers: openaiHeaders(),
+                                }
       );
 
       const newStores = response.data.choices[0].message.content;

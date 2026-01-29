@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Keyboard } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const SummaryScreen = () => {
   const [textToSummarize, setTextToSummarize] = useState(''); // 요약할 텍스트
@@ -27,11 +28,8 @@ const SummaryScreen = () => {
           temperature: 0.7,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`, // API 키
-            'Content-Type': 'application/json',
-          },
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const summaryText = response.data.choices[0].message.content;

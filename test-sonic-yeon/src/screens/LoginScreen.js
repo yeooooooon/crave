@@ -11,6 +11,7 @@ import {
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../../firebase";
 import { doc, getDoc } from "firebase/firestore";
+import { openaiHeaders } from '../config/api';
 
 const Loginscreen = ({ navigation }) => {
   const [email, setEmail] = useState("");

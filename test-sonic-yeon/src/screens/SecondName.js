@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const SecondName = () => {
     const [name, setName] = useState('');
@@ -17,11 +18,8 @@ const SecondName = () => {
                 model: 'gpt-3.5-turbo',
                 messages: [{ role: 'user', content: prompt }],
             }, {
-                headers: {
-                    'Authorization': `Bearer REMOVED`,
-                    'Content-Type': 'application/json',
-                },
-            });
+                               headers: openaiHeaders(),
+                                            });
 
             // 별명을 줄바꿈 기준으로 분리하여 배열에 저장
             const receivedNicknames = response.data.choices[0].message.content.split('\n').filter(Boolean);

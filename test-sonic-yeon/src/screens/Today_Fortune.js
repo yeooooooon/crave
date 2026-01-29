@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const TodayFortune = () => {
     const [fortune, setFortune] = useState('');
@@ -35,11 +36,8 @@ const TodayFortune = () => {
                         top_p: 1.0,
                     },
                     {
-                        headers: {
-                            Authorization: `Bearer REMOVED`,
-                            'Content-Type': 'application/json',
-                        },
-                    }
+                                       headers: openaiHeaders(),
+                                                    }
                 );
 
                 const chunk = response.data.choices[0].message.content;

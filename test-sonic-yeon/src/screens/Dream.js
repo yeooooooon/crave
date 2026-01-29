@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, ImageBackground, ActivityIndicator, Alert, Keyboard, ScrollView, TouchableOpacity } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const Dream = () => {
   const [dreamInput, setDreamInput] = useState('');
@@ -22,11 +23,8 @@ const Dream = () => {
           { role: 'user', content: dreamInput },
         ],
       }, {
-        headers: {
-          Authorization: `Bearer REMOVED`,
-          'Content-Type': 'application/json',
-        },
-      });
+                 headers: openaiHeaders(),
+                              });
 
       const result = response.data.choices[0].message.content;
       setInterpretation(result);

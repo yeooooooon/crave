@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, StyleSheet, TouchableOpacity, ScrollView, Keyboard } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const TextTransformation = () => {
   const [inputText, setInputText] = useState(''); // 입력 문장
@@ -31,11 +32,8 @@ const TextTransformation = () => {
           temperature: 0.7,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`, // 당신의 API 키
-            'Content-Type': 'application/json',
-          }
-        }
+                           headers: openaiHeaders(),
+                                        }
       );
 
       const similarSentences = response.data.choices[0].message.content.split('\n').filter(sentence => sentence.trim() !== ''); // 비슷한 문장 리스트

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import axios from 'axios';
+import { openaiHeaders } from '../config/api';
 
 const DramaRecom = () => {
   const [genre, setGenre] = useState('');
@@ -23,11 +24,8 @@ const DramaRecom = () => {
           ]
         },
         {
-          headers: {
-            'Authorization': `Bearer REMOVED`,
-            'Content-Type': 'application/json'
-          }
-        }
+                   headers: openaiHeaders(),
+                                }
       );
 
       // 추천 결과에서 드라마 제목만 분리하여 상태 업데이트

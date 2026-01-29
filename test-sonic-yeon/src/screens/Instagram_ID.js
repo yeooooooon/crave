@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
 import axios from 'axios'; // Axios를 사용하여 API 호출
+import { openaiHeaders } from '../config/api';
 
 const InstagramIDScreen = () => {
   const [nickname, setNickname] = useState('');
@@ -19,11 +20,8 @@ const InstagramIDScreen = () => {
         model: "gpt-3.5-turbo",
         messages: [{ role: "user", content: `${nickname}를 기반으로 한 인스타그램 아이디 10개를 생성해줘.` }], // 10개 요청
       }, {
-        headers: {
-          'Authorization': `Bearer REMOVED`, // ChatGPT API 키를 여기에 넣으세요
-          'Content-Type': 'application/json',
-        }
-      });
+                 headers: openaiHeaders(),
+                              });
 
       const ids = response.data.choices[0].message.content.trim().split('\n'); // 줄바꿈으로 분리
       setGeneratedIDs(ids); // ID 목록 저장

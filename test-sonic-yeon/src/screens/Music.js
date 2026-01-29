@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const Music = () => {
   const [mood, setMood] = useState('');
@@ -12,10 +13,9 @@ const Music = () => {
 
       const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer REMOVED`,
-        },
+       headers: openaiHeaders()
+                                ,
+       
         body: JSON.stringify({
           model: 'gpt-3.5-turbo',
           messages: [{ role: 'user', content: `기분이나 상황에 맞는 음악을 추천해줘. 상황: ${mood}` }],

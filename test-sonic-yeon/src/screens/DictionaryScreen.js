@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { openaiHeaders } from '../config/api';
 
 const DictionaryScreen = () => {
   const [word, setWord] = useState(''); // 입력된 단어
@@ -29,11 +30,8 @@ const DictionaryScreen = () => {
           temperature: 0.5,
         },
         {
-          headers: {
-            Authorization: `Bearer REMOVED`,
-            'Content-Type': 'application/json',
-          },
-        }
+                   headers: openaiHeaders(),
+                                }
       );
 
       const newDefinition = response.data.choices[0].message.content; // 가져온 정의
