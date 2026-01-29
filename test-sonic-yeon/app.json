@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Crave",
+    "slug": "your-app-slug",
+    "version": "1.0.0",
+    "sdkVersion": "52.0.0",
+    "platforms": ["ios", "android"],
+    "newArchEnabled": true
+  }
+}
