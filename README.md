@@ -19,7 +19,9 @@ User -> React Native App (Expo) -> OpenAI API -> Firebase (Auth, User Data)
 **Tech Stack**
 
 Frontend: React Native (Expo), JavaScript
+
 Backend / Service: Firebase Authentication, OpenAI API
+
 Tools: VS Code, GitHub, Figma, Adobe Illustrator
 
 <p align="center">
