@@ -14,13 +14,7 @@ AI 기반 콘텐츠 생성: OpenAI API를 활용하여 사용자가 입력한 �
 
 **Architecture**
 
-User
- ↓
-React Native App (Expo)
- ↓
-OpenAI API
- ↓
-Firebase (Auth, User Data)
+User -> React Native App (Expo) -> OpenAI API -> Firebase (Auth, User Data)
 
 **Tech Stack**
 
