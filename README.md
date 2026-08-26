@@ -1,10 +1,9 @@
 # 🍀 Crave - 사용자 맞춤형 AI 콘텐츠 생성 모바일 앱
+> Crave는 사용자의 관심사와 키워드를 기반으로, AI를 활용해 가사, 문장, 추천 텍스트 등 다양한 콘텐츠를 생성해주는 개인화 AI 서비스 앱입니다.
 
-## 1. 프로젝트 소개
+---
 
-Crave는 사용자의 관심사와 키워드를 기반으로, AI를 활용해 가사, 문장, 추천 텍스트 등 다양한 콘텐츠를 생성해주는 개인화 AI 서비스 앱입니다.
-
-## 2. 주요 특징
+## 1. 주요 특징
 
 AI 기반 콘텐츠 생성: OpenAI API를 활용하여 사용자가 입력한 키워드와 상황에 맞는 다양한 텍스트 콘텐츠(가사, 문장, 추천 문구 등)를 자동 생성.<br>
 통합형 AI 서비스: 여러 AI 기능을 하나의 앱에 통합하여, 사용자가 목적에 맞는 기능을 빠르게 선택하고 사용할 수 있도록 구성.<br>
@@ -12,15 +11,17 @@ AI 기반 콘텐츠 생성: OpenAI API를 활용하여 사용자가 입력한 �
 개인화 경험 제공: Firebase 기반 사용자 계정 관리 및 즐겨찾기 기능을 통해 개인 맞춤형 콘텐츠 관리 가능.<br>
 모바일 친화적 설계: React Native 기반으로 모바일 환경에 최적화된 UI/UX 제공<br>
 
-## 3. Architecture
+## 2. Architecture
 
 User -> React Native App (Expo) -> OpenAI API -> Firebase (Auth, User Data)
 
-## 4. Tech Stack
+## 3. Tech Stack
 
 Frontend: React Native (Expo), JavaScript<br>
 Backend / Service: Firebase Authentication, OpenAI API<br>
 Tools: VS Code, GitHub, Figma, Adobe Illustrator<br>
+
+---
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/94154fee-b2fe-49ff-82ea-22f1024c83e5" width="220"/>
